@@ -33,6 +33,24 @@ public class MasterMind {
                 if(guess[i] == number[i])
                     bulls++;
             }
+            for(int i = 0; i<3; i++){
+                for(int j = 0; j<3; j++){
+                    if(guess[i] == number[j] && i !=j)
+                        cows++;
+                }
+            }
+            System.out.println("No. of bulls: "+bulls);
+            System.out.println("No. of cows: "+cows);
+            System.out.println("Attempts left: " + (maxAttempts - attempts));
+
+            if(bulls == 4){
+                win = true;
+                System.out.println("Congratulations! You win!");
+            }
+        }
+        if(win == false){
+            System.out.println("Game Over");
+            System.out.println(number);
         }
     }
 }
